@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sistema profissional de avaliação física – Hugo Daflon Personal" />
+  <title>Avaliação Física PRO · Hugo Daflon Personal</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Chart.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <!-- html2pdf -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+<!-- ─────────────── SIDEBAR NAV ─────────────── -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+      <circle cx="16" cy="16" r="15" stroke="#3b82f6" stroke-width="2"/>
+      <path d="M8 16c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+      <path d="M8 16c0 4.418 3.582 8 8 8" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="16" cy="16" r="3" fill="#3b82f6"/>
+    </svg>
+    <div>
+      <span class="brand-name">Avaliação Física PRO</span>
+      <span class="brand-sub">Hugo Daflon Personal</span>
+    </div>
+  </div>
+
+  <ul class="nav-list">
+    <li><a href="#sec-dados" class="nav-link active" data-section="sec-dados">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Dados do Aluno
+    </a></li>
+    <li><a href="#sec-composicao" class="nav-link" data-section="sec-composicao">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Composição Corporal
+    </a></li>
+    <li><a href="#sec-adipometria" class="nav-link" data-section="sec-adipometria">
+      <svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"/></svg>
+      Adipometria
+    </a></li>
+    <li><a href="#sec-perimetria" class="nav-link" data-section="sec-perimetria">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      Perimetria
+    </a></li>
+    <li><a href="#sec-rcq" class="nav-link" data-section="sec-rcq">
+      <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      RCQ
+    </a></li>
+    <li><a href="#sec-metabolismo" class="nav-link" data-section="sec-metabolismo">
+      <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      Metabolismo (TMB/GET)
+    </a></li>
+    <li><a href="#sec-dashboard" class="nav-link" data-section="sec-dashboard">
+      <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+      Dashboard
+    </a></li>
+    <li><a href="#sec-graficos" class="nav-link" data-section="sec-graficos">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Gráficos
+    </a></li>
+    <li><a href="#sec-historico" class="nav-link" data-section="sec-historico">
+      <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z" fill="none"/><path d="M9 9h6v6H9z"/><path d="M9 3v6M15 3v6M9 15v6M15 15v6M3 9h6M3 15h6M15 9h6M15 15h6"/></svg>
+      Histórico
+    </a></li>
+  </ul>
+
+  <div class="sidebar-footer">
+    <span>CREF 070180-G/RJ</span>
+    <span>@daflonpersonal</span>
+  </div>
+</nav>
+
+<!-- ─────────────── MOBILE HEADER ─────────────── -->
+<header class="mobile-header">
+  <button class="hamburger" id="hamburger" aria-label="Abrir menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="mobile-brand">
+    <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+      <circle cx="16" cy="16" r="15" stroke="#3b82f6" stroke-width="2"/>
+      <path d="M8 16c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+      <path d="M8 16c0 4.418 3.582 8 8 8" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="16" cy="16" r="3" fill="#3b82f6"/>
+    </svg>
+    Avaliação Física PRO
+  </div>
+  <button class="btn btn-sm btn-primary" onclick="salvarAvaliacao()">
+    <svg viewBox="0 0 24 24" width="14" height="14"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+    Salvar
+  </button>
+</header>
+
+<!-- ─────────────── OVERLAY ─────────────── -->
+<div class="overlay" id="overlay"></div>
+
+<!-- ─────────────── MAIN CONTENT ─────────────── -->
+<main class="main-content">
+
+  <!-- TOP ACTION BAR -->
+  <div class="action-bar">
+    <div class="action-bar-left">
+      <h1 class="page-title">Ficha de Avaliação</h1>
+      <span class="badge" id="badge-data">—</span>
+    </div>
+    <div class="action-bar-right">
+      <button class="btn btn-outline" onclick="novaAvaliacao()">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Nova Avaliação
+      </button>
+      <button class="btn btn-outline" onclick="abrirHistorico()">
+        <svg viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+        Histórico
+      </button>
+      <button class="btn btn-secondary" onclick="salvarAvaliacao()">
+        <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Salvar Avaliação
+      </button>
+      <button class="btn btn-primary" onclick="exportarPDF()">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Exportar PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════ 1. DADOS DO ALUNO ══════════ -->
+  <section class="card section-card" id="sec-dados">
+    <div class="section-header">
+      <svg class="section-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <h2>Dados do Aluno</h2>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="nome">Nome completo</label>
+        <input type="text" id="nome" placeholder="Ex: Maria Silva" />
+      </div>
+      <div class="field">
+        <label for="sexo">Sexo</label>
+        <select id="sexo" onchange="atualizarCamposAdipometria()">
+          <option value="F">Feminino</option>
+          <option value="M">Masculino</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="idade">Idade (anos)</label>
+        <input type="number" id="idade" min="1" max="120" placeholder="30" />
+      </div>
+      <div class="field">
+        <label for="peso">Peso (kg)</label>
+        <input type="number" id="peso" step="0.1" placeholder="70.0" oninput="calcularTudo()" />
+      </div>
+      <div class="field">
+        <label for="altura">Altura (m)</label>
+        <input type="number" id="altura" step="0.01" placeholder="1.70" oninput="calcularTudo()" />
+      </div>
+      <div class="field">
+        <label for="objetivo">Objetivo</label>
+        <select id="objetivo">
+          <option value="Emagrecimento">Emagrecimento</option>
+          <option value="Hipertrofia">Hipertrofia</option>
+          <option value="Condicionamento">Condicionamento físico</option>
+          <option value="Saúde">Saúde e bem-estar</option>
+          <option value="Performance">Performance esportiva</option>
+          <option value="Reabilitação">Reabilitação</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="nivel">Nível de atividade</label>
+        <select id="nivel" onchange="calcularTudo()">
+          <option value="1.2">Sedentário (sem exercício)</option>
+          <option value="1.375">Levemente ativo (1–3x/sem)</option>
+          <option value="1.55" selected>Moderadamente ativo (3–5x/sem)</option>
+          <option value="1.725">Muito ativo (6–7x/sem)</option>
+          <option value="1.9">Extremamente ativo (2x/dia)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="data-aval">Data da avaliação</label>
+        <input type="date" id="data-aval" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. COMPOSIÇÃO CORPORAL ══════════ -->
+  <section class="card section-card" id="sec-composicao">
+    <div class="section-header">
+      <svg class="section-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <h2>Composição Corporal</h2>
+    </div>
+    <div class="results-grid">
+      <div class="result-card">
+        <span class="result-label">IMC</span>
+        <span class="result-value" id="res-imc">—</span>
+        <span class="result-unit">kg/m²</span>
+        <span class="result-tag" id="res-imc-class">—</span>
+      </div>
+      <div class="result-card">
+        <span class="result-label">Peso Ideal</span>
+        <span class="result-value" id="res-peso-ideal">—</span>
+        <span class="result-unit">kg</span>
+      </div>
+      <div class="result-card">
+        <span class="result-label">Massa Magra</span>
+        <span class="result-value" id="res-massa-magra">—</span>
+        <span class="result-unit">kg</span>
+      </div>
+      <div class="result-card">
+        <span class="result-label">Massa Gorda</span>
+        <span class="result-value" id="res-massa-gorda">—</span>
+        <span class="result-unit">kg</span>
+      </div>
+      <div class="result-card">
+        <span class="result-label">% Gordura</span>
+        <span class="result-value" id="res-pct-gordura">—</span>
+        <span class="result-unit">%</span>
+        <span class="result-tag" id="res-pct-class">—</span>
+      </div>
+    </div>
+    <!-- IMC gauge bar -->
+    <div class="imc-bar-wrap">
+      <label class="bar-label">Escala IMC</label>
+      <div class="imc-bar">
+        <div class="imc-bar-fill" id="imc-bar-fill"></div>
+        <div class="imc-marker" id="imc-marker" style="left:0%"></div>
+      </div>
+      <div class="imc-labels">
+        <span>Magreza</span><span>Normal</span><span>Sobrepeso</span><span>Obesidade</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. ADIPOMETRIA ══════════ -->
+  <section class="card section-card" id="sec-adipometria">
+    <div class="section-header">
+      <svg class="section-icon" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"/></svg>
+      <h2>Adipometria (Dobras Cutâneas)</h2>
+    </div>
+
+    <!-- Protocolo -->
+    <div class="protocol-select">
+      <label class="proto-label">Protocolo</label>
+      <div class="proto-options">
+        <label class="proto-opt">
+          <input type="radio" name="protocolo" value="3" checked onchange="atualizarCamposAdipometria()" />
+          <span>Jackson & Pollock 3 dobras</span>
+        </label>
+        <label class="proto-opt">
+          <input type="radio" name="protocolo" value="7" onchange="atualizarCamposAdipometria()" />
+          <span>Jackson & Pollock 7 dobras</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Campos dinâmicos -->
+    <div class="form-grid" id="campos-dobras"></div>
+
+    <!-- Resultados adipometria -->
+    <div class="results-grid" id="res-adipo">
+      <div class="result-card">
+        <span class="result-label">Soma das Dobras</span>
+        <span class="result-value" id="res-soma-dobras">—</span>
+        <span class="result-unit">mm</span>
+      </div>
+      <div class="result-card">
+        <span class="result-label">Densidade Corporal</span>
+        <span class="result-value" id="res-densidade">—</span>
+        <span class="result-unit">g/cm³</span>
+      </div>
+      <div class="result-card">
+        <span class="result-label">% Gordura (Siri)</span>
+        <span class="result-value" id="res-gordura-siri">—</span>
+        <span class="result-unit">%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 4. PERIMETRIA ══════════ -->
+  <section class="card section-card" id="sec-perimetria">
+    <div class="section-header">
+      <svg class="section-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      <h2>Perimetria (Circunferências)</h2>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label>Pescoço (cm)</label>
+        <input type="number" step="0.1" id="p-pescoco" placeholder="—" oninput="calcularTudo()" />
+      </div>
+      <div class="field">
+        <label>Ombros (cm)</label>
+        <input type="number" step="0.1" id="p-ombros" placeholder="—" />
+      </div>
+      <div class="field">
+        <label>Tórax (cm)</label>
+        <input type="number" step="0.1" id="p-torax" placeholder="—" />
+      </div>
+      <div class="field">
+        <label>Cintura (cm)</label>
+        <input type="number" step="0.1" id="p-cintura" placeholder="—" oninput="calcularTudo()" />
+      </div>
+      <div class="field">
+        <label>Abdômen (cm)</label>
+        <input type="number" step="0.1" id="p-abdomen" placeholder="—" />
+      </div>
+      <div class="field">
+        <label>Quadril (cm)</label>
+        <input type="number" step="0.1" id="p-quadril" placeholder="—" oninput="calcularTudo()" />
+      </div>
+      <div class="field">
+        <label>Braço Dir. (cm)</label>
+        <input type="number" step="0.1" id="p-braco-d" placeholder="—" />
+      </div>
+      <div class="field">
+        <label>Braço Esq. (cm)</label>
+        <input type="number" step="0.1" id="p-braco-e" placeholder="—" />
+      </div>
+      <div class="field">
+        <label>Antebraço Dir. (cm)</label>
+        <input type="number" step="0.1" id="p-anteb-d" placeholder="—" />
+      </div>
+      <div class="field">
+        <label>Antebraço Esq. (cm)</label>
+        <input type="number" step="0.1" id="p-anteb-e" placeholder="—" />
+      </div>
+      <div class="field">
+        <label>Coxa Dir. (cm)</label>
+        <input type="number" step="0.1" id="p-coxa-d" placeholder="—" />
+      </div>
+      <div class="field">
+        <label>Coxa Esq. (cm)</label>
+        <input type="number" step="0.1" id="p-coxa-e" placeholder="—" />
+      </div>
+      <div class="field">
+        <label>Panturrilha Dir. (cm)</label>
+        <input type="number" step="0.1" id="p-pant-d" placeholder="—" />
+      </div>
+      <div class="field">
+        <label>Panturrilha Esq. (cm)</label>
+        <input type="number" step="0.1" id="p-pant-e" placeholder="—" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 5. RCQ ══════════ -->
+  <section class="card section-card" id="sec-rcq">
+    <div class="section-header">
+      <svg class="section-icon" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      <h2>Relação Cintura-Quadril (RCQ)</h2>
+    </div>
+    <div class="results-grid">
+      <div class="result-card highlight">
+        <span class="result-label">RCQ</span>
+        <span class="result-value" id="res-rcq">—</span>
+        <span class="result-unit">cintura/quadril</span>
+      </div>
+      <div class="result-card">
+        <span class="result-label">Risco Cardiovascular</span>
+        <span class="result-value result-value--sm" id="res-rcq-class">—</span>
+      </div>
+    </div>
+    <div class="info-table-wrap">
+      <table class="info-table">
+        <thead>
+          <tr><th>Risco</th><th>Masculino</th><th>Feminino</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Baixo</td><td>≤ 0,89</td><td>≤ 0,79</td></tr>
+          <tr><td>Moderado</td><td>0,90 – 0,94</td><td>0,80 – 0,84</td></tr>
+          <tr><td>Alto</td><td>0,95 – 1,00</td><td>0,85 – 0,89</td></tr>
+          <tr><td>Muito alto</td><td>> 1,00</td><td>> 0,89</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════ 6–7. METABOLISMO ══════════ -->
+  <section class="card section-card" id="sec-metabolismo">
+    <div class="section-header">
+      <svg class="section-icon" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      <h2>Metabolismo — TMB & GET</h2>
+    </div>
+    <p class="section-desc">Fórmula Mifflin-St Jeor · Nível de atividade definido nos dados do aluno</p>
+    <div class="results-grid">
+      <div class="result-card highlight">
+        <span class="result-label">TMB</span>
+        <span class="result-value" id="res-tmb">—</span>
+        <span class="result-unit">kcal/dia</span>
+      </div>
+      <div class="result-card highlight-green">
+        <span class="result-label">GET</span>
+        <span class="result-value" id="res-get">—</span>
+        <span class="result-unit">kcal/dia</span>
+      </div>
+      <div class="result-card">
+        <span class="result-label">Nível de Atividade</span>
+        <span class="result-value result-value--sm" id="res-nivel">—</span>
+      </div>
+    </div>
+    <div class="meta-table-wrap">
+      <table class="info-table">
+        <thead><tr><th>Objetivo</th><th>Ajuste calórico</th><th>Kcal/dia estimado</th></tr></thead>
+        <tbody id="meta-table-body">
+          <tr><td colspan="3" style="text-align:center;color:#94a3b8">Calcule primeiro peso e altura</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════ 8. DASHBOARD ══════════ -->
+  <section class="card section-card" id="sec-dashboard">
+    <div class="section-header">
+      <svg class="section-icon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+      <h2>Dashboard Geral</h2>
+    </div>
+    <div class="dashboard-grid">
+      <div class="dash-card">
+        <div class="dash-icon dash-icon--blue">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div class="dash-info">
+          <span class="dash-label">IMC</span>
+          <span class="dash-value" id="dash-imc">—</span>
+          <span class="dash-tag" id="dash-imc-tag">—</span>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-icon dash-icon--orange">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div class="dash-info">
+          <span class="dash-label">% Gordura</span>
+          <span class="dash-value" id="dash-gordura">—</span>
+          <span class="dash-tag" id="dash-gordura-tag">—</span>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-icon dash-icon--green">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="dash-info">
+          <span class="dash-label">Massa Magra</span>
+          <span class="dash-value" id="dash-magra">—</span>
+          <span class="dash-tag">kg</span>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-icon dash-icon--red">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/></svg>
+        </div>
+        <div class="dash-info">
+          <span class="dash-label">Massa Gorda</span>
+          <span class="dash-value" id="dash-gorda">—</span>
+          <span class="dash-tag">kg</span>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-icon dash-icon--purple">
+          <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="dash-info">
+          <span class="dash-label">RCQ</span>
+          <span class="dash-value" id="dash-rcq">—</span>
+          <span class="dash-tag" id="dash-rcq-tag">—</span>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-icon dash-icon--yellow">
+          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div class="dash-info">
+          <span class="dash-label">TMB</span>
+          <span class="dash-value" id="dash-tmb">—</span>
+          <span class="dash-tag">kcal/dia</span>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-icon dash-icon--teal">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="dash-info">
+          <span class="dash-label">GET</span>
+          <span class="dash-value" id="dash-get">—</span>
+          <span class="dash-tag">kcal/dia</span>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-icon dash-icon--blue">
+          <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <div class="dash-info">
+          <span class="dash-label">Peso Ideal Est.</span>
+          <span class="dash-value" id="dash-ideal">—</span>
+          <span class="dash-tag">kg</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 9. GRÁFICOS ══════════ -->
+  <section class="card section-card" id="sec-graficos">
+    <div class="section-header">
+      <svg class="section-icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <h2>Gráficos</h2>
+    </div>
+    <div class="charts-grid">
+      <div class="chart-wrap">
+        <h3 class="chart-title">Distribuição das Dobras Cutâneas</h3>
+        <canvas id="chart-dobras"></canvas>
+      </div>
+      <div class="chart-wrap">
+        <h3 class="chart-title">Composição Corporal</h3>
+        <canvas id="chart-composicao"></canvas>
+      </div>
+      <div class="chart-wrap chart-wrap--full">
+        <h3 class="chart-title">Evolução — Comparação de Avaliações</h3>
+        <canvas id="chart-evolucao"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 10. HISTÓRICO ══════════ -->
+  <section class="card section-card" id="sec-historico">
+    <div class="section-header">
+      <svg class="section-icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+      <h2>Histórico de Avaliações</h2>
+    </div>
+    <div id="historico-lista" class="historico-lista">
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24" width="48" height="48"><path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+        <p>Nenhuma avaliação salva ainda.</p>
+        <p class="text-muted">Preencha os dados e clique em <strong>Salvar Avaliação</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ─────────────── MODAL HISTÓRICO ─────────────── -->
+<div class="modal-backdrop" id="modal-backdrop" onclick="fecharModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h3>Histórico de Avaliações</h3>
+      <button class="modal-close" onclick="fecharModal()">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modal-historico-body">
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────── TOAST ─────────────── -->
+<div class="toast" id="toast"></div>
+
+<!-- ─────────────── PDF TEMPLATE (hidden) ─────────────── -->
+<div id="pdf-content" style="display:none;"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
